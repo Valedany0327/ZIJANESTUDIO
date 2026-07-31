@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatCOP } from "@/lib/utils";
-import { STATUS_LABEL } from "@/lib/orders";
-
+import { STATUS_LABEL, } from "@/lib/orders";
+import type { OrderStatus } from "@prisma/client";
 export const dynamic = "force-dynamic";
 
 const PAID_STATUSES = ["PAID", "PREPARING", "SHIPPED", "DELIVERED"] as const;
@@ -10,7 +10,7 @@ const PAID_STATUSES = ["PAID", "PREPARING", "SHIPPED", "DELIVERED"] as const;
 export default async function AdminDashboard() {
   const [paidOrders, allOrdersCount, customers, lowStock, recent] = await Promise.all([
     prisma.order.findMany({
-      where: { status: { in: PAID_STATUSES as unknown as string[] } },
+      where: { status: { in: PAID_STATUSES as unknown as OrderStatus[] } },
       select: { total: true, createdAt: true },
     }),
     prisma.order.count(),
